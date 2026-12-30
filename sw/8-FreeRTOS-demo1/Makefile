@@ -23,15 +23,15 @@ CFLAGS+=$(ARCH) -Wall -Wextra  -std=c11 -ffreestanding
 
 ifdef QEMU
 	CFLAGS+=-g -DQEMU
-	LINKERSCRIPT=qemu.lds 
+	LINKERSCRIPT=qemu
 else
 	CFLAGS+=-O3
-	LINKERSCRIPT=SERVE-wb-soc.lds 
+	LINKERSCRIPT=SERVE-wb-soc-sram
 endif
 CFLAGS+=--specs=nano.specs --specs=nosys.specs
 CFLAGS+=-MMD
 
-LDFLAGS +=-T$(LINKERSCRIPT) 
+LDFLAGS +=-T$(LINKERSCRIPT).lds 
 LDFLAGS +=-nostdlib 
 LDFLAGS +=-Wl,--no-relax,--strip-debug,-Bstatic,-Map=$@.map
 
@@ -55,7 +55,7 @@ OBJS = \
 
 INCLUDES=-I./inc -I./../FreeRTOS-Kernel/portable/GCC/RISC-V -I./../FreeRTOS-Kernel/include
 
-build: ./bin/$(PROJECT).elf 
+build: ./bin/$(PROJECT).bin 
 nmon: $(PROJECT).nmon
 
 

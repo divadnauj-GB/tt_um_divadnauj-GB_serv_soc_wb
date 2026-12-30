@@ -9,14 +9,14 @@ CC=$(CROSS_COMPILE)gcc
 OBJCOPY=$(CROSS_COMPILE)objcopy
 NM=$(CROSS_COMPILE)nm
 ARCH=-march=rv32e_zicsr -mabi=ilp32e
-LINKERSCRIPT=SERVE-wb-soc.lds
+LINKERSCRIPT=SERVE-wb-soc-sram
 CFLAGS+=$(ARCH) -Wall -Wextra  -std=c11 -ffreestanding
 
 CFLAGS+=-O3
 CFLAGS+=-fno-pic --specs=nano.specs --specs=nosys.specs
 CFLAGS+=$(ARCH)
 
-LDFLAGS +=-T$(LINKERSCRIPT) 
+LDFLAGS +=-T$(LINKERSCRIPT).lds 
 LDFLAGS +=-nostdlib 
 LDFLAGS +=-Wl,--no-relax,-Map=$@.map
 
@@ -32,7 +32,7 @@ OBJS += $(patsubst %.S, %.o, $(ASM_SRC))
 
 INCLUDES=-I./inc -I./
 
-build: application.elf 
+build: application.bin 
 nmon: application.nmon
 
 

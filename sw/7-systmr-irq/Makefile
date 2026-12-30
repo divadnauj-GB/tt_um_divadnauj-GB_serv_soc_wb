@@ -22,15 +22,15 @@ CFLAGS+=$(ARCH) -Wall -Wextra  -std=c11 -ffreestanding
 
 ifdef QEMU
 	CFLAGS+=-g -DQEMU
-	LINKERSCRIPT=qemu.lds 
+	LINKERSCRIPT=qemu
 else
 	CFLAGS+=-O2
-	LINKERSCRIPT=SERVE-wb-soc.lds 
+	LINKERSCRIPT=SERVE-wb-soc-sram
 endif
 CFLAGS+=-fno-pic --specs=nano.specs --specs=nosys.specs
 CFLAGS+=$(ARCH)
 
-LDFLAGS +=-T$(LINKERSCRIPT) 
+LDFLAGS +=-T$(LINKERSCRIPT).lds 
 LDFLAGS +=-nostdlib 
 LDFLAGS +=-Wl,--no-relax,-Map=$@.map
 
@@ -45,7 +45,7 @@ OBJS += $(patsubst %.S, %.o, $(ASM_SRC))
 
 INCLUDES=-I./inc -I./
 
-build: $(PROJECT).elf 
+build: $(PROJECT).bin 
 nmon: $(PROJECT).nmon
 
 

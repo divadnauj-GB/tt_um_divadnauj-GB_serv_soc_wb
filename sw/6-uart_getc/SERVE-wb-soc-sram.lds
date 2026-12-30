@@ -5,7 +5,7 @@ STACK_SIZE = 1M; /* 32 kB stack size */
 
 MEMORY
 {
-    brom (rx):  ORIGIN = 0x001C3400, LENGTH = 16M
+    brom (rx):  ORIGIN = 0x00000000, LENGTH = 16M
     sram (rwx): ORIGIN = 0x01000000, LENGTH = 16M
     peripherals (rw): ORIGIN = 0x90000000, LENGTH = 0x8000000
 }
@@ -15,8 +15,9 @@ SECTIONS
 
 .text : {
         . = ALIGN(4);
-        KEEP(*(.text.reset_vec));
-        *(.text.trap_vec);
+        KEEP(*(.text.init)); 
+        *(.text.trap_vec); 
+        *(.text.reset); 
         *(.text);
         KEEP(*(.text.patch)) /*1 KB for patch*/
         . += 1016; 
@@ -61,9 +62,9 @@ SECTIONS
         . += STACK_SIZE;
         . = ALIGN(4);
         __stack_top = .;
-        __freertos_irq_stack_top = __stack_top;
     } > sram
 
 }
 _nmon_outs = 0x00000148;
 debug_ll_getc = 0x0000014C;
+/*PROVIDE ( risc_v_trap_handler = 0x40000010 );*/

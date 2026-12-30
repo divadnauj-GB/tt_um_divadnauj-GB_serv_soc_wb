@@ -5,7 +5,7 @@ STACK_SIZE = 1M; /* 32 kB stack size */
 
 MEMORY
 {
-    brom (rx):  ORIGIN = 0x00097400, LENGTH = 16M
+    brom (rx): ORIGIN = 0x00000000, LENGTH = 16M
     sram (rwx): ORIGIN = 0x01000000, LENGTH = 16M
     peripherals (rw): ORIGIN = 0x90000000, LENGTH = 0x8000000
 }
@@ -14,7 +14,6 @@ SECTIONS
 {
 
 .text : {
-        . = ALIGN(4);
         KEEP(*(.text.init)); 
         *(.text.trap_vec); 
         *(.text.reset); 
@@ -44,7 +43,7 @@ SECTIONS
         *(.sdata .sdata.*)
         . = ALIGN(4);
         _edata = .;
-    } > sram /* "> sram" is the VMA, "> sram" is the LMA */
+    } > sram /* "> sram" is the VMA, "> brom" is the LMA */
 
 .bss (NOLOAD) : {
         . = ALIGN(4);
@@ -65,6 +64,3 @@ SECTIONS
     } > sram
 
 }
-_nmon_outs = 0x00000148;
-debug_ll_getc = 0x0000014C;
-/*PROVIDE ( risc_v_trap_handler = 0x40000010 );*/

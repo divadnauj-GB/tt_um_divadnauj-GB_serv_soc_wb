@@ -35,8 +35,8 @@ else ifdef  SPIKE
 	endif
 else
 	CFLAGS+=-O2
-	#BOARD ?=SERVE-wb-soc
-	BOARD ?=serv
+	#BOARD ?=serv
+	BOARD ?=SERVE-wb-soc-brom
 	ifdef PATCH
 		PATCH_SH=python ../0-riscv-nmon/elf_sh_patcher.py build/firmware.elf -c $(CROSS_COMPILE)
 		DEFINT16=-D__UINT16_TYPE__=__UINT32_TYPE__ -D__INT16_TYPE__=__INT32_TYPE__ -Duint16_t=uint32_t -Dint16_t=int32_t 
@@ -105,7 +105,7 @@ OBJ += $(addprefix $(BUILD)/, $(ASM_SRC:.S=.o))
 OBJ += $(BUILD)/uPython/gchelper_rv32e.o
 
 # Define the top-level target, the main firmware.
-all: $(BUILD)/firmware.elf
+all: $(BUILD)/firmware.bin 
 nmon: $(BUILD)/firmware.nmon
 
 
